@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全城消費大獎賞 - 銀行抽獎記錄</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', '微軟正黑體', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f0ff 0%, #e6d4ff 100%);
+            color: #4a4a4a;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(128, 0, 128, 0.2);
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px 0;
+            background: linear-gradient(135deg, #d0b2ff 0%, #9e76d9 100%);
+            border-radius: 12px;
+            color: white;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .week-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #e6d4ff;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(128, 0, 128, 0.1);
+        }
+        
+        .week-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #5a2d9c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        button {
+            background: linear-gradient(to bottom, #8a2be2, #6a1cb0);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 8px rgba(138, 43, 226, 0.3);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(138, 43, 226, 0.4);
+        }
+        
+        button:disabled {
+            background: linear-gradient(to bottom, #cccccc, #aaaaaa);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(128, 0, 128, 0.1);
+        }
+        
+        th, td {
+            padding: 14px 16px;
+            text-align: center;
+            border: 1px solid #e6d4ff;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #d0b2ff 0%, #b491ee 100%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f5ff;
+        }
+        
+        .bank-name {
+            font-weight: bold;
+            background: linear-gradient(135deg, #e6d4ff 0%, #d0b2ff 100%);
+            color: #5a2d9c;
+            font-size: 1.1rem;
+        }
+        
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #d0b2ff;
+            border-radius: 8px;
+            background-color: #f9f5ff;
+            color: #5a2d9c;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus {
+            border-color: #8a2be2;
+            outline: none;
+        }
+        
+        .used-checkbox {
+            transform: scale(1.8);
+            accent-color: #8a2be2;
+            cursor: pointer;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f9f5ff 0%, #e6d4ff 100%);
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(128, 0, 128, 0.1);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 15px 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(128, 0, 128, 0.1);
+            min-width: 180px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #8a2be2;
+            margin: 5px 0;
+        }
+        
+        .stat-label {
+            color: #5a2d9c;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #d0b2ff;
+            color: #7b68ee;
+            font-size: 1.1rem;
+        }
+        
+        .instructions {
+            background-color: #f9f5ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #8a2be2;
+        }
+        
+        .instructions h3 {
+            color: #5a2d9c;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .instructions i {
+            color: #8a2be2;
+            margin-top: 4px;
+        }
+        
+        @media (max-width: 768px) {
+            th, td {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .week-title {
+                font-size: 1.3rem;
+            }
+            
+            button {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .stat-card {
+                min-width: 140px;
+                padding: 10px 15px;
+            }
+            
+            .stat-value {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>全城消費大獎賞</h1>
+            <p>銀行抽獎記錄系統</p>
+        </header>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> 使用說明</h3>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> 選擇每張抽獎券的結果，勾選"已使用"表示已使用該券</li>
+                <li><i class="fas fa-check-circle"></i> 點擊"下一週"按鈕記錄新一周的抽獎狀況</li>
+                <li><i class="fas fa-check-circle"></i> 數據會自動保存在您的瀏覽器中</li>
+                <li><i class="fas fa-check-circle"></i> 使用"導出數據"備份您的記錄</li>
+            </ul>
+        </div>
+        
+        <div class="week-navigation">
+            <button id="prev-week">
+                <i class="fas fa-arrow-left"></i> 上一週
+            </button>
+            <div class="week-title">
+                <i class="fas fa-calendar-week"></i> 第 <span id="week-number">1</span> 週
+            </div>
+            <button id="next-week">
+                下一週 <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        
+        <div class="actions">
+            <button id="export-btn" class="action-btn">
+                <i class="fas fa-download"></i> 導出數據
+            </button>
+            <button id="import-btn" class="action-btn">
+                <i class="fas fa-upload"></i> 導入數據
+            </button>
+            <button id="reset-btn" class="action-btn">
+                <i class="fas fa-trash-alt"></i> 重置當前週
+            </button>
+        </div>
+        
+        <table id="lottery-table">
+            <thead>
+                <tr>
+                    <th>銀行名稱</th>
+                    <th>抽獎記錄 1</th>
+                    <th>已使用</th>
+                    <th>抽獎記錄 2</th>
+                    <th>已使用</th>
+                    <th>抽獎記錄 3</th>
+                    <th>已使用</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 表格內容由JavaScript生成 -->
+            </tbody>
+        </table>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">本週已使用</div>
+                <div class="stat-value" id="used-count">0</div>
+                <div class="stat-label">張抽獎券</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">本週中獎金額</div>
+                <div class="stat-value" id="total-amount">$0</div>
+                <div class="stat-label">累計收益</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">謝謝參與</div>
+                <div class="stat-value" id="thanks-count">0</div>
+                <div class="stat-label">次</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><i class="fas fa-lightbulb"></i> 記錄您的抽獎結果，不錯過任何中獎機會！</p>
+        </div>
+    </div>
+
+    <input type="file" id="import-file" style="display: none;" accept=".json">
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const banks = [
+                "大豐", "中銀", "工商", "國際", 
+                "廣發", "MPay", "UePay", "支付寶"
+            ];
+            
+            const prizes = [
+                "$10", "$20", "$50", "$100", "$200", "謝謝參與"
+            ];
+            
+            let currentWeek = 1;
+            const maxWeeks = 10;
+            const tableBody = document.querySelector('#lottery-table tbody');
+            const weekNumberElement = document.getElementById('week-number');
+            const nextWeekButton = document.getElementById('next-week');
+            const prevWeekButton = document.getElementById('prev-week');
+            const exportButton = document.getElementById('export-btn');
+            const importButton = document.getElementById('import-btn');
+            const importFile = document.getElementById('import-file');
+            const resetButton = document.getElementById('reset-btn');
+            const usedCountElement = document.getElementById('used-count');
+            const totalAmountElement = document.getElementById('total-amount');
+            const thanksCountElement = document.getElementById('thanks-count');
+            
+            // 初始化數據結構
+            let lotteryData = {};
+            for (let week = 1; week <= maxWeeks; week++) {
+                lotteryData[week] = {};
+                banks.forEach(bank => {
+                    lotteryData[week][bank] = [
+                        { prize: '', used: false },
+                        { prize: '', used: false },
+                        { prize: '', used: false }
+                    ];
+                });
+            }
+            
+            // 從本地存儲加載數據
+            function loadData() {
+                const savedData = localStorage.getItem('lotteryData');
+                if (savedData) {
+                    lotteryData = JSON.parse(savedData);
+                }
+                
+                const savedWeek = localStorage.getItem('currentWeek');
+                if (savedWeek) {
+                    currentWeek = parseInt(savedWeek);
+                }
+                
+                renderTable();
+                updateWeekNumber();
+                updateStats();
+            }
+            
+            // 保存數據到本地存儲
+            function saveData() {
+                localStorage.setItem('lotteryData', JSON.stringify(lotteryData));
+                localStorage.setItem('currentWeek', currentWeek.toString());
+                updateStats();
+            }
+            
+            // 渲染表格
+            function renderTable() {
+                tableBody.innerHTML = '';
+                
+                banks.forEach(bank => {
+                    const row = document.createElement('tr');
+                    
+                    // 銀行名稱
+                    const bankCell = document.createElement('td');
+                    bankCell.textContent = bank;
+                    bankCell.className = 'bank-name';
+                    row.appendChild(bankCell);
+                    
+                    // 三個抽獎記錄
+                    for (let i = 0; i < 3; i++) {
+                        const prizeData = lotteryData[currentWeek][bank][i];
+                        
+                        // 抽獎結果下拉選單
+                        const prizeCell = document.createElement('td');
+                        const select = document.createElement('select');
+                        
+                        // 添加空選項
+                        const emptyOption = document.createElement('option');
+                        emptyOption.value = '';
+                        emptyOption.textContent = '請選擇';
+                        emptyOption.disabled = prizeData.prize !== '';
+                        emptyOption.selected = prizeData.prize === '';
+                        select.appendChild(emptyOption);
+                        
+                        prizes.forEach(prize => {
+                            const option = document.createElement('option');
+                            option.value = prize;
+                            option.textContent = prize;
+                            if (prize === prizeData.prize) {
+                                option.selected = true;
+                            }
+                            select.appendChild(option);
+                        });
+                        
+                        select.addEventListener('change', function() {
+                            lotteryData[currentWeek][bank][i].prize = this.value;
+                            saveData();
+                        });
+                        
+                        prizeCell.appendChild(select);
+                        row.appendChild(prizeCell);
+                        
+                        // 已使用勾選框
+                        const usedCell = document.createElement('td');
+                        const checkbox = document.createElement('input');
+                        checkbox.type = 'checkbox';
+                        checkbox.className = 'used-checkbox';
+                        checkbox.checked = prizeData.used;
+                        
+                        checkbox.addEventListener('change', function() {
+                            lotteryData[currentWeek][bank][i].used = this.checked;
+                            saveData();
+                        });
+                        
+                        usedCell.appendChild(checkbox);
+                        row.appendChild(usedCell);
+                    }
+                    
+                    tableBody.appendChild(row);
+                });
+            }
+            
+            // 更新統計信息
+            function updateStats() {
+                let usedCount = 0;
+                let totalAmount = 0;
+                let thanksCount = 0;
+                
+                banks.forEach(bank => {
+                    for (let i = 0; i < 3; i++) {
+                        const prizeData = lotteryData[currentWeek][bank][i];
+                        if (prizeData.used) usedCount++;
+                        
+                        if (prizeData.prize && prizeData.prize !== "謝謝參與") {
+                            totalAmount += parseInt(prizeData.prize.substring(1));
+                        }
+                        
+                        if (prizeData.prize === "謝謝參與") {
+                            thanksCount++;
+                        }
+                    }
+                });
+                
+                usedCountElement.textContent = usedCount;
+                totalAmountElement.textContent = `$${totalAmount}`;
+                thanksCountElement.textContent = thanksCount;
+            }
+            
+            // 更新週數顯示
+            function updateWeekNumber() {
+                weekNumberElement.textContent = currentWeek;
+                
+                // 啟用/禁用按鈕
+                prevWeekButton.disabled = currentWeek === 1;
+                nextWeekButton.disabled = currentWeek === maxWeeks;
+            }
+            
+            // 導出數據
+            exportButton.addEventListener('click', function() {
+                const dataStr = JSON.stringify(lotteryData);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                
+                const exportFileDefaultName = `抽獎記錄_第${currentWeek}週.json`;
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+            });
+            
+            // 導入數據
+            importButton.addEventListener('click', function() {
+                importFile.click();
+            });
+            
+            importFile.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const importedData = JSON.parse(e.target.result);
+                        lotteryData = importedData;
+                        saveData();
+                        renderTable();
+                        alert('數據導入成功！');
+                    } catch (error) {
+                        alert('導入失敗：無效的數據格式');
+                    }
+                };
+                reader.readAsText(file);
+            });
+            
+            // 重置當前週數據
+            resetButton.addEventListener('click', function() {
+                if (confirm('確定要重置當前週的數據嗎？此操作無法撤銷。')) {
+                    banks.forEach(bank => {
+                        lotteryData[currentWeek][bank] = [
+                            { prize: '', used: false },
+                            { prize: '', used: false },
+                            { prize: '', used: false }
+                        ];
+                    });
+                    saveData();
+                    renderTable();
+                }
+            });
+            
+            // 下一週按鈕點擊事件
+            nextWeekButton.addEventListener('click', function() {
+                if (currentWeek < maxWeeks) {
+                    currentWeek++;
+                    updateWeekNumber();
+                    renderTable();
+                    saveData();
+                }
+            });
+            
+            // 上一週按鈕點擊事件
+            prevWeekButton.addEventListener('click', function() {
+                if (currentWeek > 1) {
+                    currentWeek--;
+                    updateWeekNumber();
+                    renderTable();
+                    saveData();
+                }
+            });
+            
+            // 初始化
+            loadData();
+        });
+    </script>
+</body>
+</html>
